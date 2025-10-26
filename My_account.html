@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Account</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #001f3f, #00c6ff);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 { text-align: center; }
+
+    .account-details, .upload-container {
+      background: rgba(0,0,0,0.8);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 600px;
+      margin-top: 20px;
+    }
+
+    .detail { margin: 10px 0; }
+
+    .back-button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #00c6ff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .back-button:hover { background-color: #009ec3; }
+
+    .image-preview {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      margin: 15px auto;
+      overflow: hidden;
+      background-color: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #00c6ff;
+    }
+
+    .image-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .custom-file-label {
+      background-color: #6a89cc;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      color: white;
+      display: inline-block;
+      margin-top: 10px;
+    }
+
+    .custom-file-label:hover { background-color: #4a69bd; }
+
+    input[type="file"] { display: none; }
+
+    .logout-button {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255, 0, 0, 0.7);
+      border: none;
+      padding: 10px 15px;
+      border-radius: 25px;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .logout-button:hover {
+      background: rgba(255, 0, 0, 0.9);
+    }
+
+    .loading {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .error-message {
+      background: rgba(255, 0, 0, 0.2);
+      padding: 10px;
+      border-radius: 5px;
+      margin: 10px 0;
+      border: 1px solid rgba(255, 0, 0, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <button class="logout-button" onclick="logout()">
+    <i class="fas fa-sign-out-alt"></i> Logout
+  </button>
+
+  <h1>My Account</h1>
+
+  <div class="account-details" id="accountDetails">
+    <div class="loading">Loading your account details...</div>
+  </div>
+  
+  <button class="back-button" onclick="goBack()">Back to Home</button>
+
+  <div class="upload-container">
+    <h2>Upload Profile Picture</h2>
+    <div class="image-preview" id="imagePreview">
+      <img src="" id="profilePicture" alt="Profile Picture">
+    </div>
+    <label for="imageInput" class="custom-file-label">
+      <i class="fas fa-upload"></i> Choose Image
+    </label>
+    <input type="file" id="imageInput" accept="image/*">
+    <div id="uploadStatus"></div>
+  </div>
+
+  <script>
+    // Check if user is logged in
+    async function checkAuth() {
+      try {
+        const response = await fetch('http://localhost:3000/check-session', {
+          credentials: 'include'
+        });
+        
+        const data = await response.json();
+        
+        if (!data.authenticated) {
+          alert('Please login first');
+          window.location.href = 'Signup2.html';
+          return false;
+        }
+        
+        return true;
+      } catch (error) {
+        console.error('Auth check failed:', error);
+        alert('Authentication check failed. Please login again.');
+        window.location.href = 'Signup2.html';
+        return false;
+      }
+    }
+
+    async function fetchUserData() {
+      const isAuthenticated = await checkAuth();
+      if (!isAuthenticated) return;
+
+      try {
+        const response = await fetch('http://localhost:3000/getUserDetails', {
+          credentials: 'include',
+          headers: {
+            'Cache-Control': 'no-cache'
+          }
+        });
+
+        if (!response.ok) {
+          const errorData = await response.json();
+          throw new Error(errorData.error || 'Failed to load user data');
+        }
+
+        const data = await response.json();
+        
+        document.getElementById('accountDetails').innerHTML = `
+          <h2>Your Account Details</h2>
+          <div class="detail"><strong>Username:</strong> ${data.username}</div>
+          <div class="detail"><strong>Email:</strong> ${data.email}</div>
+          <div class="detail"><strong>Phone:</strong> ${data.phone_number || 'Not provided'}</div>
+          <div class="detail"><strong>National ID:</strong> ${data.national_id || 'Not provided'}</div>
+        `;
+
+        if (data.profilePicture) {
+          document.getElementById('profilePicture').src = `http://localhost:3000${data.profilePicture}`;
+        } else {
+          document.getElementById('profilePicture').src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iNDUiIGZpbGw9IiNlMWUxZTEiLz48cGF0aCBkPSJNMzUgMzVBNTUgNTUgMCAxIDAgMzUgNjVBNTUgNTUgMCAwIDAgMzUgMzVaIiBmaWxsPSIjYTBhMGEwIi8+PHBhdGggZD0iTTY1IDM1QTU1IDU1IDAgMSAxIDY1IDY1QTU1IDU1IDAgMCAxIDY1IDM1WiIgZmlsbD0iI2EwYTBhMCIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iNDAiIHI9IjE1IiBmaWxsPSIjODA4MDgwIi8+PC9zdmc+';
+        }
+      } catch (error) {
+        console.error('Error fetching user data:', error);
+        document.getElementById('accountDetails').innerHTML = `
+          <div class="error-message">
+            <strong>Error:</strong> ${error.message}
+          </div>
+          <button onclick="fetchUserData()" class="back-button">Retry</button>
+        `;
+      }
+    }
+
+    document.getElementById('imageInput').addEventListener('change', async function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      // Validate file type
+      if (!file.type.startsWith('image/')) {
+        alert('Please select an image file');
+        return;
+      }
+
+      // Validate file size (5MB max)
+      if (file.size > 5 * 1024 * 1024) {
+        alert('File size must be less than 5MB');
+        return;
+      }
+
+      // Show preview
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        document.getElementById('profilePicture').src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+
+      // Upload to server
+      const formData = new FormData();
+      formData.append('image', file);
+
+      const statusDiv = document.getElementById('uploadStatus');
+      statusDiv.innerHTML = '<div class="loading">Uploading...</div>';
+
+      try {
+        const response = await fetch('http://localhost:3000/uploadProfileImage', {
+          method: 'POST',
+          credentials: 'include',
+          body: formData
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.error || 'Upload failed');
+        }
+
+        statusDiv.innerHTML = `<div style="color: green; margin-top: 10px;">${result.message}</div>`;
+        
+        // Refresh user data to get updated profile picture
+        setTimeout(fetchUserData, 1000);
+        
+      } catch (error) {
+        console.error('Upload error:', error);
+        statusDiv.innerHTML = `<div style="color: red; margin-top: 10px;">Error: ${error.message}</div>`;
+      }
+    });
+
+    function goBack() {
+      window.location.href = 'HomePage.html';
+    }
+
+    async function logout() {
+      try {
+        const response = await fetch('http://localhost:3000/logout', {
+          method: 'POST',
+          credentials: 'include'
+        });
+        
+        sessionStorage.removeItem('userId');
+        window.location.href = 'Signup2.html';
+      } catch (error) {
+        console.error('Logout error:', error);
+        sessionStorage.removeItem('userId');
+        window.location.href = 'Signup2.html';
+      }
+    }
+
+
+
+
+
+    async function checkAuth() {
+      // First check if we have a user ID in sessionStorage
+      const userId = sessionStorage.getItem('userId');
+      if (!userId) {
+          alert('Please login first');
+          window.location.href = 'Signup2.html';
+          return false;
+      }
+  
+      try {
+          // Then verify with server
+          const response = await fetch('http://localhost:3000/check-session', {
+              credentials: 'include'
+          });
+          
+          const data = await response.json();
+          
+          if (!data.authenticated) {
+              // If server session is invalid but we have local storage,
+              // try to re-authenticate or show appropriate message
+              alert('Session expired. Please login again.');
+              sessionStorage.removeItem('userId');
+              window.location.href = 'Signup2.html';
+              return false;
+          }
+          
+          return true;
+      } catch (error) {
+          console.error('Auth check failed:', error);
+          // If server is unreachable but we have local storage, 
+          // we might allow limited functionality
+          alert('Unable to verify session. Some features may not work.');
+          return true; // Still allow access with cached data
+      }
+  }
+
+
+
+  
+    // Initialize when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      fetchUserData();
+    });
+  </script>
+</body>
+</html>

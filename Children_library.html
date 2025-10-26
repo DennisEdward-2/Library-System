@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids Library</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #001f3f, #00c6ff);
+            margin: 0;
+            height: 100vh;
+            overflow: hidden; /* Prevent body scrolling */
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+            color: white;
+            max-width: 800px;
+            margin: auto;
+            height: calc(100vh - 40px); /* Adjust height for padding */
+            overflow-y: auto; /* Allow vertical scrolling */
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 10px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+            transition: background 0.3s;
+        }
+
+        .content.light {
+            background: rgba(255, 255, 255, 0.9);
+            color: black;
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        p {
+            line-height: 1.6; /* Improve readability */
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 2; /* Ensure it is above the overlay */
+            transition: background 0.3s;
+        }
+
+        .theme-toggle.light {
+            background: #00c6ff;
+        }
+
+        img {
+            display: block;
+            margin: 20px auto;
+            border-radius: 10px; /* Rounded corners for images */
+        }
+
+        .back-button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #00c6ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .back-button:hover { background-color: #009ec3; }
+
+    </style>
+</head>
+<body>
+
+    <div class="overlay"></div>
+    <button class="theme-toggle" onclick="toggleTheme()">
+        <i class="fas fa-moon" id="themeIcon"></i>
+        <span id="themeText">Dark Mode</span>
+    </button>
+
+    <div class="content" id="content">
+        <h1>WELCOME TO THE SPRIGGAN LIBRARY </h1>
+        <h2>Kids Library</h2>
+
+        <p>The children's section of the Spriggan Library has been a cherished space for young readers since it was built in the early 2000s.
+            Originally a small room filled with a handful of picture books, it quickly expanded in response to the growing interest from families in the community.
+        </p>
+
+        <p>By the 2010s, the section had transformed into a vibrant area dedicated to fostering a love of reading among children. Colorful murals and inviting furniture were added, 
+            creating a warm and welcoming atmosphere where children could explore the magical worlds found within books.</p>
+
+        <img src="Pictures/Kids Section.jpeg" width="300" height="300" alt="Children Library Image1">
+
+        <p>The indoor playground was introduced in 2015 where we let the kids be kids and play around. The staff looks after them and makes sure there ok and make sure there is no accidents will they play.
+            Renovations to the indoor playground will take place in two months time to introduce new playing equipment.</p>
+
+        <img src="Pictures/playground.jpeg" width="300" height="300" alt="Children Library Image1">  
+
+        <p>In recent years, the children's section has continued to evolve, integrating interactive elements such as storytelling corners and digital reading resources. 
+            Regular events, including story time sessions, arts and craft activities, and summer reading programs, are designed to engage young minds and encourage creativity.</p>
+
+        <p>The staff, passionate about nurturing literacy, often collaborates with local schools and authors to host workshops and special events such as; arts and craft competitions and spelling bees. </p>
+
+        <p>Special prizes are won in these competition like cash prizes, school scholarships, arts school scholarships and the best pieces in the arts competitions are bought and displayed in the Spriggan Museum.</p>
+
+
+    
+
+        <button class="back-button" onclick="window.history.back()">Back</button>
+
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const content = document.getElementById('content');
+            const button = document.querySelector('.theme-toggle');
+            const icon = document.getElementById('themeIcon');
+            const text = document.getElementById('themeText');
+
+            content.classList.toggle('light');
+
+            if (content.classList.contains('light')) {
+                icon.className = 'fas fa-sun';
+                text.textContent = 'Light Mode';
+                button.classList.add('light');
+            } else {
+                icon.className = 'fas fa-moon';
+                text.textContent = 'Dark Mode';
+                button.classList.remove('light');
+            }
+        }
+    </script>
+
+</body>
+</html>

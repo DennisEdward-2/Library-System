@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Info</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #001f3f, #00c6ff);
+            margin: 0;
+            height: 100vh;
+            overflow: hidden; /* Prevent body scrolling */
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+            color: white;
+            max-width: 800px;
+            margin: auto;
+            height: calc(100vh - 40px); /* Adjust height for padding */
+            overflow-y: auto; /* Allow vertical scrolling */
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 10px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+            transition: background 0.3s;
+        }
+
+        .content.light {
+            background: rgba(255, 255, 255, 0.9);
+            color: black;
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        p {
+            line-height: 1.6; /* Improve readability */
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 2; /* Ensure it is above the overlay */
+            transition: background 0.3s;
+        }
+
+        .theme-toggle.light {
+            background: #00c6ff;
+        }
+
+        .social-media-section {
+            text-align: center;
+            margin-top: 20px;
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px; /* Space between icons */
+        }
+
+        .social-icon {
+            font-size: 24px;
+            color: white;
+            transition: color 0.3s;
+        }
+
+        .social-icon:hover {
+            color: #00c8ff; 
+        }
+
+        .back-button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #00c6ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .back-button:hover { background-color: #009ec3; }
+
+    </style>
+</head>
+<body>
+
+    <div class="overlay"></div>
+    <button class="theme-toggle" onclick="toggleTheme()">
+        <i class="fas fa-moon" id="themeIcon"></i>
+        <span id="themeText">Dark Mode</span>
+    </button>
+
+    <div class="content" id="content">
+        <h1>WELCOME TO THE SPRIGGAN LIBRARY </h1>
+        <h2>Contact information</h2>
+
+        <p>The Spriggan Library is committed to fostering a welcoming environment for all visitors and provides multiple ways to get in touch. 
+            The library is easily accessible by public transport and offers ample parking for those arriving by car.</p>
+
+        <p>For inquiries, patrons can call the library directly at +254 724 058 679. The friendly staff is always available to assist with questions 
+            about the collection, programming, and membership, ensuring that every visitor feels supported</p>
+
+        <p>In addition to phone support, the Spriggan Library maintains an active online presence. The library's website, www.sprigganlibrary.com, features a 
+            comprehensive catalog, upcoming events, and resources for both children and adults.</p>
+
+        <p>Patrons can also connect via email at sprigganlibrary@gmail.com for more specific questions or to provide feedback.</p>
+
+        <p>Social media platforms, including Facebook and Instagram, keep the community informed about new arrivals 
+            and special programs, making it easy for everyone to stay engaged with the library's offerings.</p>
+
+        <p>Social media links below:</p>
+
+        <div class="social-media-section">
+            <h2>Connect with Us</h2>
+            <div class="social-icons">
+                <a href="https://www.facebook.com" target="_blank" class="social-icon">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://www.youtube.com" target="_blank" class="social-icon">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="https://www.whatsapp.com" target="_blank" class="social-icon">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="https://www.instagram.com" target="_blank" class="social-icon">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.tiktok.com" target="_blank" class="social-icon">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+            </div>
+        </div>
+    
+
+        <button class="back-button" onclick="window.history.back()">Back</button>
+
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const content = document.getElementById('content');
+            const button = document.querySelector('.theme-toggle');
+            const icon = document.getElementById('themeIcon');
+            const text = document.getElementById('themeText');
+
+            content.classList.toggle('light');
+
+            if (content.classList.contains('light')) {
+                icon.className = 'fas fa-sun';
+                text.textContent = 'Light Mode';
+                button.classList.add('light');
+            } else {
+                icon.className = 'fas fa-moon';
+                text.textContent = 'Dark Mode';
+                button.classList.remove('light');
+            }
+        }
+    </script>
+
+</body>
+</html>

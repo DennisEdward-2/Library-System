@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Search and Cart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #001f3f, #00c6ff);
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+        .content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+            color: white;
+            max-width: 800px;
+            margin: auto;
+            height: calc(100vh - 40px);
+            overflow-y: auto;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 10px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+            transition: background 0.3s;
+        }
+        h1, h2 {
+            text-align: center;
+        }
+        p {
+            line-height: 1.6;
+        }
+        .theme-toggle {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 2;
+            transition: background 0.3s;
+        }
+        .theme-toggle.light {
+            background: #00c6ff;
+        }
+        input, button {
+            margin: 10px 0;
+            padding: 10px;
+            width: 100%;
+            max-width: 300px;
+            border: 1px solid #00695c;
+            border-radius: 4px;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        button {
+            background-color: #00796b;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #004d40;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            background: #b2dfdb;
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 4px;
+            position: relative;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        li:hover {
+            background: #80cbc4;
+        }
+        li.selected {
+            background: #4db6ac;
+            border: 2px solid #00796b;
+        }
+        .cart-button {
+            margin-top: 10px; 
+            background-color: #ff5722;
+            border: none;
+            border-radius: 4px;
+            color: white;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+        .back-button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #00c6ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .back-button:hover { background-color: #009ec3; }
+        .cart-section {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+        }
+        .cart-item {
+            background: #e0f2f1;
+            color: #004d40;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .remove-btn {
+            background: #ff6d00;
+            border: none;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="overlay"></div>
+    <button class="theme-toggle" onclick="toggleTheme()">
+        <i class="fas fa-moon" id="themeIcon"></i>
+        <span id="themeText">Dark Mode</span>
+    </button>
+
+    <div class="content" id="content">
+        <h1>Search for Books</h1>
+
+        <input type="text" id="searchQuery" placeholder="Search by title or book number" required>
+        <button id="searchBtn">Search</button>
+
+        <h2>Search Results</h2>
+        <ul id="bookList"></ul>
+
+        <button class="cart-button" id="addToCartBtn">Add to Cart</button>
+
+        <div class="cart-section">
+            <h2>Your Cart</h2>
+            <div id="cartItems"></div>
+            <button id="checkoutBtn" style="margin-top: 10px;">Checkout</button>
+        </div>
+
+        <button class="back-button" onclick="window.history.back()">Back</button>
+    </div>
+
+    <script>
+        let selectedBookId = null;
+        let cart = [];
+
+        function toggleTheme() {
+            const content = document.getElementById('content');
+            const button = document.querySelector('.theme-toggle');
+            const icon = document.getElementById('themeIcon');
+            const text = document.getElementById('themeText');
+
+            content.classList.toggle('light');
+
+            if (content.classList.contains('light')) {
+                icon.className = 'fas fa-sun';
+                text.textContent = 'Light Mode';
+                button.classList.add('light');
+            } else {
+                icon.className = 'fas fa-moon';
+                text.textContent = 'Dark Mode';
+                button.classList.remove('light');
+            }
+        }
+
+        document.getElementById('searchBtn').addEventListener('click', () => {
+            const query = document.getElementById('searchQuery').value;
+
+            if (!query) {
+                alert('Please enter a search term');
+                return;
+            }
+
+            fetch(`http://localhost:3000/search-books?query=${query}`)
+                .then(response => {
+                    if (!response.ok) throw new Error('Network response was not ok');
+                    return response.json();
+                })
+                .then(data => displayBooks(data))
+                .catch(error => console.error('Error fetching books:', error));
+        });
+
+        function displayBooks(books) {
+            const bookList = document.getElementById('bookList');
+            bookList.innerHTML = '';
+
+            if (books.length === 0) {
+                bookList.innerHTML = '<li>No books found. Please try a different search term.</li>';
+                return;
+            }
+
+            books.forEach(book => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <strong>${book.title}</strong> 
+                    <br>Author: ${book.author}
+                    <br>Book Number: ${book.book_number}
+                    <br>Available Copies: ${book.copies}
+                `;
+
+                li.addEventListener('click', () => {
+                    document.querySelectorAll('#bookList li').forEach(item => {
+                        item.classList.remove('selected');
+                    });
+                    li.classList.add('selected');
+                    selectedBookId = book.id;
+                });
+
+                bookList.appendChild(li);
+            });
+        }
+
+        document.getElementById('addToCartBtn').addEventListener('click', () => {
+            if (!selectedBookId) {
+                alert('Please select a book first.');
+                return;
+            }
+
+            if (cart.length >= 5) {
+                alert('You can only add up to 5 books to your cart.');
+                return;
+            }
+
+            const book = cart.find(b => b.id === selectedBookId);
+            if (book) {
+                alert('This book is already in your cart.');
+                return;
+            }
+
+            cart.push({ id: selectedBookId });
+            updateCartDisplay();
+            alert('Book has been added to your cart.');
+            selectedBookId = null; // Clear selection after adding to cart
+        });
+
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cartItems');
+            cartItems.innerHTML = '';
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p>Your cart is empty.</p>';
+                return;
+            }
+
+            cart.forEach((item, index) => {
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div>
+                        <strong>Book ID: ${item.id}</strong>
+                    </div>
+                    <button class="remove-btn" onclick="removeFromCart(${index})">
+                        <i class="fas fa-trash"></i> Remove
+                    </button>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartDisplay();
+        }
+
+        document.getElementById('checkoutBtn').addEventListener('click', () => {
+            if (cart.length === 0) {
+                alert('Your cart is empty. Please add books before checking out.');
+                return;
+            }
+
+            alert(`Checkout successful! You have borrowed ${cart.length} book(s).`);
+            cart = [];
+            updateCartDisplay();
+        });
+
+        updateCartDisplay();
+    </script>
+
+</body>
+</html>

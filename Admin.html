@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Page - Book Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #001f3f, #00c6ff);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            transition: background-color 0.3s, color 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 10px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            color: white;
+            transition: background 0.3s;
+            position: relative;
+        }
+
+        .container.light {
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.8);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s;
+        }
+
+        .theme-toggle.light {
+            background: #00c6ff;
+            color: white;
+        }
+
+        h1, h2 {
+            text-align: center;
+            margin-top: 0;
+        }
+
+        h1 {
+            border-bottom: 2px solid #00c6ff;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+
+        .form-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .container.light .form-section {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #00695c;
+            border-radius: 4px;
+            box-sizing: border-box;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .container.light input {
+            background: white;
+        }
+
+        button {
+            background-color: #00796b;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #004d40;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-buttons button {
+            flex: 1;
+        }
+
+        .back-button {
+            background-color: #00c6ff;
+            margin-top: 20px;
+        }
+
+        .back-button:hover {
+            background-color: #009ec3;
+        }
+
+        .message {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            text-align: center;
+            display: none;
+        }
+
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .user-list, .book-list {
+            list-style-type: none;
+            padding: 0;
+            margin-top: 15px;
+        }
+
+        .user-list li, .book-list li {
+            background: #b2dfdb;
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 4px;
+            color: #000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .container.light .user-list li,
+        .container.light .book-list li {
+            background: #e0f2f1;
+        }
+
+        .book-count {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .container.light .book-count {
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .instructions {
+            background: rgba(0, 198, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .container.light .instructions {
+            background: rgba(0, 198, 255, 0.05);
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .book-details {
+            font-size: 0.9em;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="container">
+        <button class="theme-toggle" onclick="toggleTheme()">
+            <i class="fas fa-moon" id="themeIcon"></i>
+            <span id="themeText">Dark Mode</span>
+        </button>
+
+        <h1>Book Management System</h1>
+
+        <div class="form-section">
+            <h2>Add Book</h2>
+            <div class="form-group">
+                <label for="bookNumber">Book Number</label>
+                <input type="number" id="bookNumber" placeholder="Enter book number" required>
+            </div>
+            <div class="form-group">
+                <label for="title">Book Title</label>
+                <input type="text" id="title" placeholder="Enter book title" required>
+            </div>
+            <div class="form-group">
+                <label for="author">Author</label>
+                <input type="text" id="author" placeholder="Enter author name" required>
+            </div>
+            <div class="form-group">
+                <label for="copies">Number of Copies</label>
+                <input type="number" id="copies" placeholder="Enter number of copies" required>
+            </div>
+            <button id="addBookBtn">Add Book</button>
+            <div id="addMessage" class="message"></div>
+        </div>
+
+        <div class="form-section">
+            <h2>Remove Book</h2>
+            <div class="form-group">
+                <label for="removeIdentifier">Book Number or Title</label>
+                <input type="text" id="removeIdentifier" placeholder="Enter book number or title" required>
+            </div>
+            <button id="removeBookBtn">Remove Book</button>
+            <div id="removeMessage" class="message"></div>
+        </div>
+
+        <div class="form-section">
+            <h2>Books</h2>
+            <button id="showBooksBtn">Show All Books</button>
+            <ul id="bookList" class="book-list"></ul>
+        </div>
+
+        <div class="form-section">
+            <h2>Users</h2>
+            <button id="showUsersBtn">Show Users</button>
+            <ul id="userList" class="user-list"></ul>
+        </div>
+
+        <div class="book-count">
+            <span>Total Books: <strong id="totalBooks">0</strong></span>
+            <span>Total Users: <strong id="totalUsers">0</strong></span>
+        </div>
+
+        <button class="back-button" onclick="window.history.back()">Back</button>
+    </div>
+
+    <script>
+        // API base URL - points to your Express server
+        const API_BASE = 'http://localhost:3000';
+
+        // DOM elements
+        const container = document.getElementById('container');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeText = document.getElementById('themeText');
+        const addMessage = document.getElementById('addMessage');
+        const removeMessage = document.getElementById('removeMessage');
+        const userList = document.getElementById('userList');
+        const bookList = document.getElementById('bookList');
+        const totalBooks = document.getElementById('totalBooks');
+        const totalUsers = document.getElementById('totalUsers');
+        const addBookBtn = document.getElementById('addBookBtn');
+        const removeBookBtn = document.getElementById('removeBookBtn');
+        const showUsersBtn = document.getElementById('showUsersBtn');
+        const showBooksBtn = document.getElementById('showBooksBtn');
+
+        // Toggle between light and dark theme
+        function toggleTheme() {
+            container.classList.toggle('light');
+
+            if (container.classList.contains('light')) {
+                themeIcon.className = 'fas fa-sun';
+                themeText.textContent = 'Light Mode';
+            } else {
+                themeIcon.className = 'fas fa-moon';
+                themeText.textContent = 'Dark Mode';
+            }
+        }
+
+        // Show message function
+        function showMessage(element, message, isError = false) {
+            element.textContent = message;
+            element.className = isError ? 'message error' : 'message success';
+            element.style.display = 'block';
+            
+            // Clear message after 3 seconds
+            setTimeout(() => {
+                element.style.display = 'none';
+            }, 3000);
+        }
+
+        // Set button loading state
+        function setLoading(button, isLoading) {
+            if (isLoading) {
+                button.innerHTML = '<div class="loading"></div>';
+                button.disabled = true;
+            } else {
+                button.innerHTML = button.getAttribute('data-original-text');
+                button.disabled = false;
+            }
+        }
+
+        // Add book functionality - connected to backend
+        addBookBtn.addEventListener('click', async () => {
+            const book_number = document.getElementById('bookNumber').value;
+            const title = document.getElementById('title').value;
+            const author = document.getElementById('author').value;
+            const copies = document.getElementById('copies').value;
+
+            // Basic validation
+            if (!book_number || !title || !author || !copies) {
+                showMessage(addMessage, 'Please fill all fields', true);
+                return;
+            }
+
+            // Store original button text and set loading state
+            addBookBtn.setAttribute('data-original-text', addBookBtn.textContent);
+            setLoading(addBookBtn, true);
+
+            try {
+                const response = await fetch(`${API_BASE}/add-book`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ 
+                        book_number: book_number, 
+                        title: title, 
+                        author: author, 
+                        copies: copies 
+                    }),
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(data.error || 'Failed to add book');
+                }
+                
+                showMessage(addMessage, data.message || 'Book added successfully!');
+                
+                // Clear the form
+                document.getElementById('bookNumber').value = '';
+                document.getElementById('title').value = '';
+                document.getElementById('author').value = '';
+                document.getElementById('copies').value = '';
+                
+                // Update book count
+                await updateBookCount();
+            } catch (error) {
+                console.error('Add book error:', error);
+                showMessage(addMessage, 'Error: ' + error.message, true);
+            } finally {
+                setLoading(addBookBtn, false);
+            }
+        });
+
+        // Remove book functionality - connected to backend
+        removeBookBtn.addEventListener('click', async () => {
+            const identifier = document.getElementById('removeIdentifier').value;
+
+            if (!identifier) {
+                showMessage(removeMessage, 'Please enter a book number or title', true);
+                return;
+            }
+
+            // Store original button text and set loading state
+            removeBookBtn.setAttribute('data-original-text', removeBookBtn.textContent);
+            setLoading(removeBookBtn, true);
+
+            try {
+                const response = await fetch(`${API_BASE}/remove-book`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ identifier }),
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(data.error || 'Failed to remove book');
+                }
+                
+                showMessage(removeMessage, data.message || 'Book removed successfully!');
+                
+                // Clear the input
+                document.getElementById('removeIdentifier').value = '';
+                
+                // Update book count and list
+                await updateBookCount();
+                await showBooks();
+            } catch (error) {
+                console.error('Remove book error:', error);
+                showMessage(removeMessage, 'Error: ' + error.message, true);
+            } finally {
+                setLoading(removeBookBtn, false);
+            }
+        });
+
+        // Show users functionality - connected to backend
+        showUsersBtn.addEventListener('click', async () => {
+            // Store original button text and set loading state
+            showUsersBtn.setAttribute('data-original-text', showUsersBtn.textContent);
+            setLoading(showUsersBtn, true);
+            
+            try {
+                const response = await fetch(`${API_BASE}/users`);
+                
+                if (!response.ok) {
+                    throw new Error('Failed to fetch users');
+                }
+                
+                const users = await response.json();
+                userList.innerHTML = '';
+                
+                if (users.length === 0) {
+                    userList.innerHTML = '<li>No users found</li>';
+                    return;
+                }
+                
+                users.forEach(user => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `
+                        <span>${user.username}</span>
+                    `;
+                    userList.appendChild(li);
+                });
+                
+                // Update user count
+                totalUsers.textContent = users.length;
+            } catch (error) {
+                console.error('Error fetching users:', error);
+                userList.innerHTML = '<li>Error loading users. Make sure server is running.</li>';
+            } finally {
+                setLoading(showUsersBtn, false);
+            }
+        });
+
+        // Show books functionality - connected to backend
+        showBooksBtn.addEventListener('click', showBooks);
+
+        async function showBooks() {
+            // Store original button text and set loading state
+            showBooksBtn.setAttribute('data-original-text', showBooksBtn.textContent);
+            setLoading(showBooksBtn, true);
+            
+            try {
+                const response = await fetch(`${API_BASE}/books`);
+                
+                if (!response.ok) {
+                    throw new Error('Failed to fetch books');
+                }
+                
+                const books = await response.json();
+                bookList.innerHTML = '';
+                
+                if (books.length === 0) {
+                    bookList.innerHTML = '<li>No books found</li>';
+                    return;
+                }
+                
+                books.forEach(book => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `
+                        <div>
+                            <strong>${book.title}</strong>
+                            <div class="book-details">
+                                #${book.title} by ${book.author} (${book.copies} copies)
+                            </div>
+                        </div>
+                    `;
+                    bookList.appendChild(li);
+                });
+                
+                // Update book count
+                totalBooks.textContent = books.length;
+            } catch (error) {
+                console.error('Error fetching books:', error);
+                bookList.innerHTML = '<li>Error loading books. Make sure server is running.</li>';
+            } finally {
+                setLoading(showBooksBtn, false);
+            }
+        }
+
+        // Update book count from server
+        async function updateBookCount() {
+            try {
+                const response = await fetch(`${API_BASE}/books`);
+                if (response.ok) {
+                    const books = await response.json();
+                    totalBooks.textContent = books.length;
+                }
+            } catch (error) {
+                console.error('Error updating book count:', error);
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set initial counts
+            totalBooks.textContent = '0';
+            totalUsers.textContent = '0';
+            
+            // Try to connect to server
+            checkServerConnection();
+        });
+
+        // Check if server is running
+        async function checkServerConnection() {
+            try {
+                const response = await fetch(`${API_BASE}/books`);
+                if (response.ok) {
+                    console.log('Connected to server successfully');
+                    // Load initial book count
+                    updateBookCount();
+                }
+            } catch (error) {
+                console.warn('Could not connect to server. Make sure it is running on port 3000.');
+            }
+        }
+    </script>
+</body>
+</html>

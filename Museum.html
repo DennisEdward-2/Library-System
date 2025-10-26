@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Museum</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #001f3f, #00c6ff);
+            margin: 0;
+            height: 100vh;
+            overflow: hidden; /* Prevent body scrolling */
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+            color: white;
+            max-width: 800px;
+            margin: auto;
+            height: calc(100vh - 40px); 
+            overflow-y: auto; /* Allow vertical scrolling */
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 10px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+            transition: background 0.3s;
+        }
+
+        .content.light {
+            background: rgba(255, 255, 255, 0.9);
+            color: black;
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        img {
+            display: block;
+            margin: 20px auto;
+            border-radius: 10px; 
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 2; /* Ensure it is above the overlay */
+            transition: background 0.3s;
+        }
+
+        .theme-toggle.light {
+            background: #00c6ff;
+        }
+
+        .buy-button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #00c6ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .buy-button:hover { background-color: #009ec3; }
+
+        .paint-button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #00c6ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .paint-button:hover { background-color: #009ec3; }
+
+    </style>
+</head>
+<body>
+
+    <div class="overlay"></div>
+    <button class="theme-toggle" onclick="toggleTheme()">
+        <i class="fas fa-moon" id="themeIcon"></i>
+        <span id="themeText">Dark Mode</span>
+    </button>
+
+    <div class="content" id="content">
+        <h1>WELCOME TO THE SPRIGGAN LIBRARY MUSEUM</h1>
+        <h2>Explore the vast collection of knowledge and history</h2>
+
+        <p>The Spriggan Library Museum serves as a sanctuary for art enthusiasts and scholars alike, blending the serene atmosphere of a library with the dynamic energy of a museum.</p>
+
+        <p>The museum was first opened on 5th February 1986 by the founder of the Spriggan Museum, Sir Dennis Edward, to protect and appreciate the beauty of art and to encourage and teach the world about the importance of art in the culture of the world.</p> 
+
+        <img src="Museum/mus.jpeg" width="300" height="300" alt="Museum Image">
+
+        <p>Within its walls, visitors can explore a vast collection of artistic works, ranging from classical masterpieces to new pieces from the best upcoming artists from all over the world.</p>
+
+        <p>The museum not only showcases paintings and sculptures but also houses an extensive archive of art books, journals, and digital resources, allowing for in-depth research and exploration.</p> 
+
+        <p>Regular exhibitions and lectures by renowned artists and curators foster a sense of community and engagement, inviting individuals of all ages to appreciate the beauty and significance of art.</p>
+
+        <p>This unique institution stands as a testament to the transformative power of creativity, inspiring visitors to connect with art in meaningful ways.</p>
+
+        <p>In the hope and dream of inspiring children to love and appreciate art we always ask them to paint and draw pictures in a small friendly competition that is held every 3 weeks.</p>
+
+        <p>Cash prizes, Books, Art school scholarships, Regular school scholarships are just some of the prizes to be won in these competitions. To inspire more competition and inspiration some of the best pieces from the competition are chosen and displayed in the museum.</p>
+
+        <p>Here are some from the last competition:</p>
+        
+        <img src="Museum/Kids/Kids 1.jpeg" width="300" height="300" alt="Museum Image1">
+        <img src="Museum/Kids/Kids 2.jpeg" width="300" height="300" alt="Museum Image2">
+        <img src="Museum/Kids/Kids 5.jpeg" width="300" height="300" alt="Museum Image5">
+        <img src="Museum/Kids/Kids 6.jpeg" width="300" height="300" alt="Museum Image6">
+
+        <p>Check out some of the pieces we have on store in the link below</p>
+
+        <button class="paint-button" onclick="window.location.href='Museumpaintings.html'">Paintings</button>
+        
+        <p>We give tours around the museum during the weekdays from 8am to 4pm. The amazing stories and history about the paintings and sculptures are given. Feel free to ask questions to the tour guides who are well educated on the pieces and their histories.</p>
+
+        <p>Buy your ticket now on the link below for only $55.99 each. </p>
+
+        <button class="buy-button" onclick="window.history.back()">Buy Ticket</button>
+
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const content = document.getElementById('content');
+            const button = document.querySelector('.theme-toggle');
+            const icon = document.getElementById('themeIcon');
+            const text = document.getElementById('themeText');
+
+            content.classList.toggle('light');
+
+            if (content.classList.contains('light')) {
+                icon.className = 'fas fa-sun';
+                text.textContent = 'Light Mode';
+                button.classList.add('light');
+            } else {
+                icon.className = 'fas fa-moon';
+                text.textContent = 'Dark Mode';
+                button.classList.remove('light');
+            }
+        }
+    </script>
+
+</body>
+</html>

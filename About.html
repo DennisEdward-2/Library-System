@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spriggan Library</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #001f3f, #00c6ff);
+            margin: 0;
+            height: 100vh;
+            overflow: hidden; /* Prevent body scrolling */
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+            color: white;
+            max-width: 800px;
+            margin: auto;
+            height: calc(100vh - 40px); /* Adjust height for padding */
+            overflow-y: auto; /* Allow vertical scrolling */
+            background: rgba(0, 0, 0, 0.8);
+            border-radius: 10px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+            transition: background 0.3s;
+        }
+
+        .content.light {
+            background: rgba(255, 255, 255, 0.9);
+            color: black;
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        img {
+            display: block;
+            margin: 20px auto;
+            border-radius: 10px; 
+        }
+
+        p {
+            line-height: 1.6; 
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 2; /* Ensure it is above the overlay */
+            transition: background 0.3s;
+        }
+
+        .theme-toggle.light {
+            background: #00c6ff;
+        }
+
+        .back-button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #00c6ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .back-button:hover { background-color: #009ec3; }
+
+    </style>
+</head>
+<body>
+
+    <div class="overlay"></div>
+    <button class="theme-toggle" onclick="toggleTheme()">
+        <i class="fas fa-moon" id="themeIcon"></i>
+        <span id="themeText">Dark Mode</span>
+    </button>
+
+    <div class="content" id="content">
+        <h1>WELCOME TO THE SPRIGGAN LIBRARY </h1>
+        <h2>Explore the vast collection of knowledge and history</h2>
+
+        <h2><u>About</u></h2>
+
+        <p>The Spriggan Library is a public library on a mission to inspire lifelong learning, advance knowledge and strengthen communities.</p>
+
+        <p>Joining the Spriggan Library means being part of a world re-owned institution dedicated to preserving knowledge and promoting lifelong learning.</p>
+
+        <img src="Pictures/Library.jpg" width="300" height="300" alt="Library Image">
+
+        <p>The Spriggan Library has been referenced numerous times in popular culture. The library has appeared as a setting and topic multiple times in film, poetry, television, and music.</p>
+
+        <p>Initially housed in a modest building, it quickly gained popularity, leading to several expansions over the years. The library's collection grew to encompass a wide 
+            variety of genres, from classic literature to contemporary works, making it a beloved destination for readers of all ages.</p>
+
+        <p>With its vast collection of books, magazines, braille, and digital resources, the library caters to a diverse range of interests, from classic novels to cutting-edge research.</p>
+
+        <img src="Pictures/Novels.jpeg" width="300" height="300" alt="Library Image">
+
+        <p>Beyond its shelves, the library hosts community events and reading programs, fostering a love for reading and lifelong learning.</p>
+
+        <p>Our large study area invite visitors to explore new ideas, while knowledgeable librarians are always on hand to assist with research and recommendations.</p>
+
+        <img src="Pictures/Study.jpg" width="400" height="300" alt="Library Image">
+
+        <p>This welcoming haven not only enriches minds but also strengthens community bonds, making it an essential resource for all who seek knowledge and inspiration.</p>
+
+        <p>Location: 476 Fifth Avenue, New York City, New York, U.S.</p>
+
+        <img src="Pictures/Map.jpg" width="300" height="300" alt="Library Image">
+
+        <p>The Library website provides access to the library's catalogs, online collections and subscription databases. It also has information about the library's free events and exhibitions</p>
+
+        <p>In 2010 the Kids section of the library was built so that the little ones could also learn, with about 50 people hired to watch over them and help in their studies. Its filled with a vast number of 
+            story books, light novels, comic books and manga.</p>
+
+        <h2><u>History</u></h2>
+
+        <p>The Library's construction was started in early 1981 and finished in February 1983. The Spriggan Library was officially opened on the 22nd of March 1983 by Sir Dennis Edward, the owner and creator of the library.</p>
+
+        <p>It costed around $40,000(Equivalent to $1.45 million now) for the construction of the library.This was possible by the sponsorship of the Government who greatly agreed and appreciated the idea of the library.</p>
+
+        <img src="Pictures/Lib1.jpg" width="400" height="300" alt="Library Image">
+
+        <p>Bibliophile and philanthropist James Lenox donated a vast collection of his Americana, art works, manuscripts, and rare books, including the first Gutenberg Bible 
+            in the New World. At its inception, the library charged admission and did not permit physical access to any literary items.</p>
+
+        <img src="Pictures/Gutenberg Bible.jpg" width="300" height="300" alt="Library Image">
+        <img src="Pictures/Manuscrpt.jpg" width="300" height="300" alt="Library Image">
+
+        <p>In the mid 1990s, the Spriggan Library underwent a significant renovation, transforming into a modern facility while retaining its historic charm.
+            This renovations included the addition of study rooms, a library museum, a children’s section, and a cozy reading area by the fireplace. </p>
+
+        <p> Over the decades, the library has adapted to the changing needs of the community, incorporating technology and hosting events such as author readings, book clubs, and educational workshops.</p>
+
+        <p>Today, the Spriggan Library stands not only as a repository of books but also as a vibrant cultural center, fostering a love for literature and lifelong 
+            learning among its patrons.</p>
+
+        <button class="back-button" onclick="window.history.back()">Back</button>
+
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const content = document.getElementById('content');
+            const button = document.querySelector('.theme-toggle');
+            const icon = document.getElementById('themeIcon');
+            const text = document.getElementById('themeText');
+
+            content.classList.toggle('light');
+
+            if (content.classList.contains('light')) {
+                icon.className = 'fas fa-sun';
+                text.textContent = 'Light Mode';
+                button.classList.add('light');
+            } else {
+                icon.className = 'fas fa-moon';
+                text.textContent = 'Dark Mode';
+                button.classList.remove('light');
+            }
+        }
+    </script>
+
+</body>
+</html>

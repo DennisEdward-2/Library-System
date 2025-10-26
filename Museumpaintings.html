@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Slider</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to right, #001f3f, #00c6ff);
+        }
+
+        .slider {
+            position: relative;
+            max-width: 800px;
+            margin: auto;
+            overflow: hidden;
+            height: 500px;
+            display: flex;
+            align-items: center;
+        }
+
+        .main-image {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transition: opacity 1s ease-in-out;
+            opacity: 0;
+            display: flex;
+            justify-content: center; /* Center content */
+            align-items: flex-end; /* Align to the bottom */
+        }
+
+        .main-image.active {
+            opacity: 1;
+        }
+
+        .main-image img {
+            width: 100%;
+            height: auto; /* Maintain aspect ratio */
+            object-fit: scale-down; /* Ensure the whole image is visible */
+            margin-bottom: 20px; /* Lower the image */
+        }
+
+        .caption {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            font-size: 24px;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .thumbnails {
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .thumbnail {
+            width: 100px;
+            height: 100px;
+            margin: 10px 0;
+            cursor: pointer;
+            border-radius: 5px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .thumbnail:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+<div class="slider">
+    <div class="main-image active">
+        <img src="Museum/Paintings/Broken.jpeg" alt="The Broken Sculpture">
+        <div class="caption">Believed to be have made been during the Roman Emperor's  Marcus Aurelius reign in 122 Ad as a present  at his wedding</div>
+    </div>
+    <div class="main-image">
+        <img src="Museum/Paintings/Castle.jpeg" alt="The Forgotten Castle">
+        <div class="caption">A forgotten piece by Leonardo da Vinci of a castle in the hills painted in 1492 </div>
+    </div>
+    <div class="main-image">
+        <img src="Museum/Paintings/Clouds.jpeg" alt="Liberty">
+        <div class="caption">Painted by Elizabeth Thompson in 1913 to capture the beautiful cloudy sky in London</div>
+    </div>
+    <div class="main-image">
+        <img src="Museum/Paintings/owl.jpeg" alt="Fighting Owls">
+        <div class="caption">To represent the divided world by race, Edvard Munch, a French Artist, painted 2 owls fighting a representation of slaves and and their fight for freedom</div>
+    </div>
+    <div class="main-image">
+        <img src="Museum/Paintings/Time.jpeg" alt="Fighting Owls">
+        <div class="caption">Painted by Johannes Vermeer in 1654 to represent that time is fast moving.People believe the saying "Time wasted waits for no man" originated from this painting</div>
+    </div>
+
+    <div class="thumbnails">
+        <div class="thumbnail" onclick="showSlide(0)">
+            <img src="Museum/Paintings/Broken.jpeg" alt="Thumbnail 1">
+        </div>
+        <div class="thumbnail" onclick="showSlide(1)">
+            <img src="Museum/Paintings/Castle.jpeg" alt="Thumbnail 2">
+        </div>
+        <div class="thumbnail" onclick="showSlide(2)">
+            <img src="Museum/Paintings/Clouds.jpeg" alt="Thumbnail 3">
+        </div>
+        <div class="thumbnail" onclick="showSlide(3)">
+            <img src="Museum/Paintings/owl.jpeg" alt="Thumbnail 4">
+        </div>
+        <div class="thumbnail" onclick="showSlide(4)">
+            <img src="Museum/Paintings/Time.jpeg" alt="Thumbnail 5">
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.main-image');
+
+    function showSlide(index) {
+        slides.forEach((slide, i) => {
+            slide.classList.remove('active');
+            if (i === index) {
+                slide.classList.add('active');
+            }
+        });
+        currentSlide = index;
+    }
+
+    function nextSlide() {
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
+    }
+
+    // Automatically change slides every 3 seconds
+    setInterval(nextSlide, 3000);
+</script>
+
+</body>
+</html>
